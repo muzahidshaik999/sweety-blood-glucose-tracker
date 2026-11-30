@@ -222,9 +222,7 @@ docker-compose.yml       PostgreSQL, API, and frontend services
 - JWTs are stored in browser storage for this learning project. A production service should consider secure, HTTP-only cookies and a reviewed session lifecycle.
 - Docker's database initialization script applies on a fresh data volume. Keep backups before changing database initialization or removing a volume.
 
-## Before submission
 
-The assignment asks for a public GitHub repository link and screenshots or a 2–3 minute recording. Add the final public repository URL and capture the running app before replying to the hiring team. This workspace does not contain a configured GitHub remote or finished screenshots/recording.
 
 ## Improvements with more time
 
