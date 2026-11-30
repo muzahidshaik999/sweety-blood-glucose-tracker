@@ -63,7 +63,8 @@ export const validateReading = async (req, res, next) => {
     }
     const duplicateResult = await pool.query(duplicateQuery, duplicateParams);
     if (duplicateResult.rows.length > 0) {
-      return res.status(400).json({ error: `You already have an ${time_slot} reading for this date.` });
+      const article = time_slot.startsWith('After ') ? 'an' : 'a';
+      return res.status(400).json({ error: `You already have ${article} ${time_slot} reading for this date.` });
     }
   } catch (error) {
     return next(error);

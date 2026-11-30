@@ -141,7 +141,7 @@ describe('Readings CRUD', () => {
       })
       .expect(400);
 
-    expect(response.body.error).toBe('You already have an Morning (fasting) reading for this date.');
+    expect(response.body.error).toBe('You already have a Morning (fasting) reading for this date.');
   });
 
   test('POST /api/readings - all four slots can be logged once per day', async () => {
