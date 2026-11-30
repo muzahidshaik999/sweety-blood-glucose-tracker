@@ -68,7 +68,6 @@ export default function Login({ initialMode = 'login' }) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [remember, setRemember] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
@@ -110,24 +109,11 @@ export default function Login({ initialMode = 'login' }) {
         await register(name.trim(), email.trim(), password);
         navigate('/dashboard', { replace: true, state: { justLoggedIn: true } });
       } else {
-        await login(email.trim(), password, remember);
+        await login(email.trim(), password);
         navigate(from, { replace: true, state: { justLoggedIn: true } });
       }
     } catch (err) {
       setError(err.response?.data?.error || (isSignup ? 'Sign up failed. Please try again.' : 'Login failed. Please try again.'));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const previewDemo = async () => {
-    setError('');
-    setLoading(true);
-    try {
-      await login('demo@sweety.com', 'Password123!', true);
-      navigate('/dashboard', { replace: true, state: { justLoggedIn: true } });
-    } catch (err) {
-      setError(err.response?.data?.error || 'Demo workspace is unavailable right now.');
     } finally {
       setLoading(false);
     }
@@ -178,10 +164,7 @@ export default function Login({ initialMode = 'login' }) {
 
               {!isSignup && (
                 <div className="auth-options">
-                  <button className="auth-remember" type="button" onClick={() => setRemember((value) => !value)} aria-pressed={remember}>
-                    <span className={`auth-checkbox ${remember ? 'checked' : ''}`}>{remember && <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 2.9 2.8 6.1-6.2" /></svg>}</span>
-                    <span>Remember me</span>
-                  </button>
+                  <span className="auth-tab-note">You’ll be asked to sign in again after closing this tab.</span>
                   <span className="auth-private-note">Your health data stays private</span>
                 </div>
               )}
@@ -198,7 +181,6 @@ export default function Login({ initialMode = 'login' }) {
               <button type="button" onClick={() => switchMode(isSignup ? 'login' : 'signup')}>{isSignup ? 'Login ›' : 'Sign Up ›'}</button>
             </p>
 
-            {!isSignup && <div className="auth-demo-link"><button type="button" onClick={previewDemo} disabled={loading}>Preview the demo workspace</button></div>}
             <p className="auth-form-footnote">Small steps toward feeling your best.</p>
           </div>
         </section>

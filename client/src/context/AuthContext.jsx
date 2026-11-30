@@ -9,18 +9,26 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storage = localStorage.getItem('token') ? localStorage : sessionStorage;
-    const storedToken = storage.getItem('token');
-    const storedUser = storage.getItem('user');
+    // Authentication is intentionally scoped to this tab. Remove credentials
+    // saved by older versions that offered persistent "remember me" login.
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    const storedToken = sessionStorage.getItem('token');
+    const storedUser = sessionStorage.getItem('user');
 
     if (storedToken && storedUser) {
-      setToken(storedToken);
-      setUser(JSON.parse(storedUser));
+      try {
+        setToken(storedToken);
+        setUser(JSON.parse(storedUser));
+      } catch {
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('user');
+      }
     }
     setLoading(false);
   }, []);
 
-  const login = async (email, password, remember = true) => {
+  const login = async (email, password) => {
     const response = await authAPI.login({ email, password });
     const { user: userData, token: tokenData } = response.data;
     setUser(userData);
@@ -29,9 +37,8 @@ export function AuthProvider({ children }) {
     localStorage.removeItem('user');
     sessionStorage.removeItem('token');
     sessionStorage.removeItem('user');
-    const storage = remember ? localStorage : sessionStorage;
-    storage.setItem('token', tokenData);
-    storage.setItem('user', JSON.stringify(userData));
+    sessionStorage.setItem('token', tokenData);
+    sessionStorage.setItem('user', JSON.stringify(userData));
     return response.data;
   };
 
@@ -40,8 +47,10 @@ export function AuthProvider({ children }) {
     const { user: userData, token: tokenData } = response.data;
     setUser(userData);
     setToken(tokenData);
-    localStorage.setItem('token', tokenData);
-    localStorage.setItem('user', JSON.stringify(userData));
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    sessionStorage.setItem('token', tokenData);
+    sessionStorage.setItem('user', JSON.stringify(userData));
     return response.data;
   };
 
@@ -59,8 +68,7 @@ export function AuthProvider({ children }) {
     const profile = response.data;
     setUser((current) => {
       const updated = { ...current, name: profile.name, email: profile.email };
-      const storage = localStorage.getItem('token') ? localStorage : sessionStorage;
-      storage.setItem('user', JSON.stringify(updated));
+      sessionStorage.setItem('user', JSON.stringify(updated));
       return updated;
     });
     return profile;
