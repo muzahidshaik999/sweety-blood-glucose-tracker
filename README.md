@@ -108,6 +108,8 @@ The root `.env.example` lists the variables used by local development and Docker
 | `DB_NAME` | Application database | `sweety_db` |
 | `DB_USER` | PostgreSQL role | `sweety_user` |
 | `DB_PASSWORD` | PostgreSQL password | Set your own value |
+| `DATABASE_URL` | Optional full PostgreSQL URL; overrides the individual `DB_*` settings | Set your provider's connection URL |
+| `DB_POOL_MAX` | Maximum PostgreSQL connections per API instance | `5` |
 | `PORT` | API listen port | `3000` |
 | `NODE_ENV` | Runtime mode | `development` |
 | `JWT_SECRET` | Signs authentication tokens | Set a long random value |
@@ -116,6 +118,10 @@ The root `.env.example` lists the variables used by local development and Docker
 | `VITE_API_URL` | API URL used by the frontend build | `http://localhost:3000/api` |
 
 The Docker Compose service overrides `DB_HOST` and `FRONTEND_URL` for its internal network. The frontend Docker image is built with `VITE_API_URL=/api`.
+
+## Deploy to Vercel
+
+See [`deployment/README.md`](deployment/README.md) for the Vercel project settings and hosted PostgreSQL requirements.
 
 ## Tests and linting
 

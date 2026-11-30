@@ -9,13 +9,18 @@ const { Pool } = pg;
 // when the API serializes readings and reports as JSON.
 pg.types.setTypeParser(1082, (value) => value);
 
+const connectionString = process.env.DATABASE_URL?.trim();
+
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 5432,
-  database: process.env.DB_NAME || 'sweety_db',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'postgres',
-  max: 20,
+  ...(connectionString ? { connectionString } : {
+    host: process.env.DB_HOST || 'localhost',
+    port: process.env.DB_PORT || 5432,
+    database: process.env.DB_NAME || 'sweety_db',
+    user: process.env.DB_USER || 'postgres',
+    password: process.env.DB_PASSWORD || 'postgres',
+  }),
+  // Keep total connections reasonable when multiple serverless instances start.
+  max: Number(process.env.DB_POOL_MAX) || 5,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 2000,
 });
