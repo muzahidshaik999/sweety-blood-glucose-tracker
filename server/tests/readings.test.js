@@ -163,7 +163,8 @@ describe('Readings CRUD', () => {
       .set('Authorization', `Bearer ${authToken}`)
       .send({ reading_date: yesterday, time_slot: 'After dinner', value: 140 });
 
-    // The four fixed slots mean a fifth reading must duplicate a slot.
+    // Once all four slots are filled, the daily limit has priority over the
+    // duplicate-slot check for any attempted fifth reading.
     const response = await request(app)
       .post('/api/readings')
       .set('Authorization', `Bearer ${authToken}`)
@@ -174,7 +175,7 @@ describe('Readings CRUD', () => {
       })
       .expect(400);
 
-    expect(response.body.error).toBe('You already have an After lunch reading for this date.');
+    expect(response.body.error).toBe('You can add only 4 readings per day.');
   });
 
   test('GET /api/readings - should return paginated readings', async () => {

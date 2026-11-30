@@ -223,6 +223,13 @@ docker-compose.yml       PostgreSQL, API, and frontend services
 - Docker's database initialization script applies on a fresh data volume. Keep backups before changing database initialization or removing a volume.
 
 
+The public source repository and project walkthrough are ready to share:
+
+- **GitHub repository:** <https://github.com/muzahidshaik999/sweety-blood-glucose-tracker>
+- **Demo video:** <https://drive.google.com/file/d/1LMauS-zT8czc4Zil5SKtS9n_6dxQlvgF/view?usp=sharing>
+- **Product guide:** [`docs/Sweety_Product_Guide.docx`](docs/Sweety_Product_Guide.docx)
+
+Before sending the application, confirm the Drive video is accessible to the hiring team and that the public repository contains the final commits you intend them to review.
 
 ## Improvements with more time
 

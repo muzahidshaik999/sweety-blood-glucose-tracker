@@ -163,8 +163,7 @@ export default function Login({ initialMode = 'login' }) {
               {isSignup && <AuthField id="confirmPassword" label="Confirm password" placeholder="Confirm password" value={confirmPassword} onChange={(value) => { setConfirmPassword(value); clearFieldError('confirmPassword'); }} type={showPassword ? 'text' : 'password'} icon="lock" error={fieldErrors.confirmPassword} autoComplete="new-password" minLength={6} />}
 
               {!isSignup && (
-                <div className="auth-options">
-                  <span className="auth-tab-note">You’ll be asked to sign in again after closing this tab.</span>
+                <div className="auth-options auth-options-centered">
                   <span className="auth-private-note">Your health data stays private</span>
                 </div>
               )}

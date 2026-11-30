@@ -40,22 +40,9 @@ export const validateReading = async (req, res, next) => {
     return res.status(400).json({ error: 'Invalid time slot.' });
   }
 
-  // 5. Check for duplicate slot on the same day (excluding current reading if updating)
-  let duplicateQuery = 'SELECT id FROM readings WHERE user_id = $1 AND reading_date = $2 AND time_slot = $3';
-  let duplicateParams = [userId, reading_date, time_slot];
-
-  if (readingId) {
-    duplicateQuery += ' AND id != $4';
-    duplicateParams.push(readingId);
-  }
-
+  // 5. Enforce the daily limit before checking duplicate slots so a fifth
+  // create receives the dedicated maximum-readings message.
   try {
-    const duplicateResult = await pool.query(duplicateQuery, duplicateParams);
-    if (duplicateResult.rows.length > 0) {
-      return res.status(400).json({ error: `You already have an ${time_slot} reading for this date.` });
-    }
-
-    // 6. Check maximum 4 readings per day (excluding current reading if updating).
     let countQuery = 'SELECT COUNT(*) FROM readings WHERE user_id = $1 AND reading_date = $2';
     let countParams = [userId, reading_date];
     if (readingId) {
@@ -65,6 +52,18 @@ export const validateReading = async (req, res, next) => {
     const countResult = await pool.query(countQuery, countParams);
     if (parseInt(countResult.rows[0].count, 10) >= 4) {
       return res.status(400).json({ error: 'You can add only 4 readings per day.' });
+    }
+
+    // 6. Check for a duplicate slot (excluding the current reading on update).
+    let duplicateQuery = 'SELECT id FROM readings WHERE user_id = $1 AND reading_date = $2 AND time_slot = $3';
+    let duplicateParams = [userId, reading_date, time_slot];
+    if (readingId) {
+      duplicateQuery += ' AND id != $4';
+      duplicateParams.push(readingId);
+    }
+    const duplicateResult = await pool.query(duplicateQuery, duplicateParams);
+    if (duplicateResult.rows.length > 0) {
+      return res.status(400).json({ error: `You already have an ${time_slot} reading for this date.` });
     }
   } catch (error) {
     return next(error);
