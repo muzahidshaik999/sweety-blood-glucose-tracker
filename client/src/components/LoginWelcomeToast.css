@@ -1,0 +1,46 @@
+.login-welcome-screen {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  color: #fff8f7;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(192, 43, 91, .54), transparent 38%),
+    radial-gradient(ellipse at 8% 100%, rgba(255, 113, 143, .16), transparent 35%),
+    linear-gradient(145deg, #681036 0%, #810d3b 48%, #4e0a2e 100%);
+  animation: welcome-screen-life 2.7s cubic-bezier(.22,.72,.25,1) both;
+}
+.login-welcome-screen::before,.login-welcome-screen::after { position: absolute; inset: -25%; border: 1px solid rgba(255,225,234,.08); border-radius: 50%; content: ""; pointer-events: none; }
+.login-welcome-screen::before { animation: welcome-rings 2.7s ease-out both; }
+.login-welcome-screen::after { inset: -13%; border-color: rgba(255,221,230,.055); animation: welcome-rings 2.7s .16s ease-out both; }
+.welcome-screen-glow { position: absolute; width: min(60vw,700px); aspect-ratio: 1; border-radius: 50%; background: rgba(255,157,181,.08); filter: blur(2px); pointer-events: none; }
+.welcome-screen-glow-one { top: -48%; left: -22%; animation: welcome-glow-in 2.7s ease-out both; }
+.welcome-screen-glow-two { right: -25%; bottom: -60%; width: min(72vw,850px); background: rgba(207,36,91,.12); animation: welcome-glow-in 2.7s .1s ease-out both; }
+.welcome-screen-content { position: relative; z-index: 1; display: flex; width: min(92vw,650px); flex-direction: column; align-items: center; text-align: center; animation: welcome-content-in 2.7s cubic-bezier(.2,.75,.25,1) both; }
+.welcome-logo-aura { position: absolute; z-index: -1; top: 3%; width: min(70vw,490px); height: 130px; border-radius: 50%; background: rgba(250,204,218,.15); filter: blur(50px); animation: welcome-aura 1.4s ease-in-out infinite alternate; }
+.welcome-screen-wordmark { display: flex; align-items: center; justify-content: center; gap: clamp(11px,2.5vw,22px); filter: drop-shadow(0 13px 27px rgba(28,0,13,.26)); animation: welcome-logo-beat 1.25s .15s ease-in-out both; }
+.welcome-screen-mark { display: block; width: clamp(54px,10vw,84px); height: clamp(54px,10vw,84px); flex: 0 0 auto; }
+.welcome-screen-logo-text { color: #fff7f5; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(51px,10vw,86px); font-weight: 600; letter-spacing: -.055em; line-height: 1; }
+.welcome-screen-brand-caption { margin: 7px 0 0; color: rgba(255,225,234,.8); font-size: clamp(11px,2vw,15px); letter-spacing: .075em; }
+.welcome-heartbeat { display: block; width: min(54vw,220px); height: 34px; margin-top: 24px; color: #ffd6df; }
+.welcome-heartbeat svg { width: 100%; height: 100%; overflow: visible; }
+.welcome-heartbeat path { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 420; stroke-dashoffset: 420; filter: drop-shadow(0 0 7px rgba(255,207,220,.7)); animation: welcome-ecg 1.15s .4s ease-out forwards; }
+.welcome-screen-content h1 { margin: 18px 0 0; color: #fff8f7; font-size: clamp(27px,5vw,42px); font-weight: 760; letter-spacing: -.045em; text-shadow: 0 4px 22px rgba(36,0,15,.24); animation: welcome-text-in .55s .35s both; }
+.welcome-screen-content > p { margin: 8px 0 0; color: rgba(255,232,239,.78); font-size: clamp(13px,2vw,16px); letter-spacing: .025em; animation: welcome-text-in .55s .48s both; }
+.welcome-screen-spark { position: absolute; z-index: 1; color: #ffd3df; text-shadow: 0 0 18px rgba(255,205,221,.8); pointer-events: none; animation: welcome-spark-float 1.7s .35s ease-in-out both; }
+.welcome-screen-spark-one { top: 25%; left: 22%; font-size: 28px; }
+.welcome-screen-spark-two { right: 24%; bottom: 26%; font-size: 25px; animation-delay: .55s; }
+@keyframes welcome-screen-life { 0% { opacity: 0; } 10% { opacity: 1; } 74% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes welcome-content-in { 0% { opacity: 0; transform: translateY(17px) scale(.98); } 16% { opacity: 1; transform: translateY(0) scale(1); } 78% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-8px) scale(1.01); } }
+@keyframes welcome-logo-beat { 0% { opacity: 0; transform: scale(.87); } 25% { opacity: 1; transform: scale(1); } 43% { transform: scale(1.035); } 60% { transform: scale(1); } 72% { transform: scale(1.018); } 88%,100% { transform: scale(1); } }
+@keyframes welcome-text-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes welcome-ecg { 0% { stroke-dashoffset: 420; opacity: .2; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -420; opacity: .1; } }
+@keyframes welcome-rings { 0% { transform: scale(.82); opacity: 0; } 24% { opacity: 1; } 100% { transform: scale(1.08); opacity: 0; } }
+@keyframes welcome-glow-in { 0% { opacity: 0; transform: scale(.8); } 40% { opacity: 1; } 100% { opacity: .45; transform: scale(1.1); } }
+@keyframes welcome-aura { from { opacity: .45; transform: scale(.9); } to { opacity: .9; transform: scale(1.08); } }
+@keyframes welcome-spark-float { 0% { opacity: 0; transform: translateY(10px) scale(.5) rotate(-25deg); } 45% { opacity: 1; transform: translateY(-3px) scale(1.1) rotate(8deg); } 100% { opacity: 0; transform: translateY(-17px) scale(.8) rotate(24deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .login-welcome-screen,.login-welcome-screen::before,.login-welcome-screen::after,.welcome-screen-glow,.welcome-screen-content,.welcome-logo-aura,.welcome-screen-wordmark,.welcome-heartbeat path,.welcome-screen-content h1,.welcome-screen-content > p,.welcome-screen-spark { animation-duration: .45s !important; animation-iteration-count: 1 !important; }
+}

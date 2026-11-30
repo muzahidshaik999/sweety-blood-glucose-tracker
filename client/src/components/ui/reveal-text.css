@@ -1,0 +1,36 @@
+.reveal-text {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  white-space: pre;
+  isolation: isolate;
+}
+.reveal-text-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.32em) scale(.72);
+  transform-origin: 50% 80%;
+  animation: reveal-letter-spring .62s calc(var(--reveal-delay) + var(--letter-index) * var(--reveal-letter-delay)) cubic-bezier(.18,.84,.28,1.25) forwards;
+}
+.reveal-text::after {
+  position: absolute;
+  z-index: 2;
+  inset: -10% auto -10% -42%;
+  width: 32%;
+  background: linear-gradient(100deg,transparent,rgba(255,255,255,.68),transparent);
+  content: "";
+  pointer-events: none;
+  transform: skewX(-18deg);
+  animation: reveal-text-sweep .65s calc(var(--reveal-delay) + .4s) ease-out both;
+}
+@keyframes reveal-letter-spring {
+  0% { opacity: 0; transform: translateY(.32em) scale(.72); }
+  65% { opacity: 1; transform: translateY(-.07em) scale(1.08); }
+  84% { transform: translateY(.025em) scale(.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes reveal-text-sweep { 0% { left: -42%; opacity: 0; } 20% { opacity: .85; } 100% { left: 125%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-text-letter { opacity: 1; transform: none; animation: none; }
+  .reveal-text::after { display: none; animation: none; }
+}
