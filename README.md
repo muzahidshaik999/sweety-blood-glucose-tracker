@@ -119,6 +119,8 @@ The Docker Compose service overrides `DB_HOST` and `FRONTEND_URL` for its intern
 
 ## Tests and linting
 
+GitHub Actions runs the frontend tests, build, and lint along with the API test suite against a temporary PostgreSQL service on each push and pull request.
+
 ### Frontend tests
 
 ```bash
